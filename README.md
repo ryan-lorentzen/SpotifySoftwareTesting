@@ -1,0 +1,34 @@
+# SpotifyTesting
+
+An end-to-end testing project for Spotify's public web player using Java, Selenium WebDriver, and TestNG. The eight test classes each contain five tests.
+
+## Test files
+
+- **HomePageTests.java:** Checks the home page title and address, search field, library heading, and login button.
+- **SearchTests.java:** Checks the search page, entering and submitting a search, clearing the search field, and browsing categories.
+- **ArtistTests.java:** Checks Taylor Swift's artist page, including her name, monthly listeners, popular songs, and discography.
+- **AlbumTests.java:** Checks the Global Warming album page, including its artist, release year, song count, and track list.
+- **PlaylistTests.java:** Checks the Today’s Top Hits playlist page, its public status, song count, track list, and address.
+- **TrackTests.java:** Checks the Never Gonna Give You Up song page, including its artist, album, duration, and recommendations.
+- **PodcastTests.java:** Checks The Joe Rogan Experience podcast page, including its host, description, episode list, and related podcasts.
+- **NavigationTests.java:** Checks navigation between the home, search, and podcast pages, including the browser's back and forward buttons.
+
+## Requirements
+
+- JDK 17 or newer
+- Google Chrome
+- Internet access for Spotify and the first-time dependency and ChromeDriver downloads
+
+## Dependencies
+
+Maven downloads these dependencies automatically from the versions specified in `pom.xml`:
+
+- **Selenium Java 4.27.0** — controls Chrome and interacts with Spotify.
+- **TestNG 7.10.2** — runs the test methods and reports their results.
+- Any supporting libraries required by Selenium and TestNG are also downloaded automatically.
+
+The Maven Wrapper downloads **Maven 3.9.9**, and Selenium Manager downloads a compatible **ChromeDriver** when needed. Install JDK 17 or newer and Google Chrome separately; there is no need to download JAR files manually.
+
+## Run the tests
+
+Open the `SpotifyTesting` folder (the folder containing `pom.xml`) in IntelliJ IDEA as a Maven project and select a JDK. IntelliJ will download the dependencies. To run all 40 tests, open `src/test/java/RunAllTests.java` and click the green Run arrow next to `main`. You can also run individual test classes using their green Run arrows.

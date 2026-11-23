@@ -1,0 +1,76 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public class SearchTests {
+
+    // Test 1: Open the search page and check its title.
+    @Test(priority = 1)
+    public void test1() throws InterruptedException {
+        System.out.println("Test 1");
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://open.spotify.com/search");
+        driver.manage().window().maximize();
+        Thread.sleep(2000);
+        System.out.println("Page title: " + driver.getTitle());
+        Assert.assertTrue(driver.getTitle().contains("Search"));
+        driver.quit();
+    }
+
+    // Test 2: Enter an artist name into search.
+    @Test(priority = 2)
+    public void test2() throws InterruptedException {
+        System.out.println("Test 2");
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://open.spotify.com/search");
+        driver.manage().window().maximize();
+        Thread.sleep(2000);
+        driver.findElement(By.cssSelector("[data-testid='search-input']")).sendKeys("Taylor Swift");
+        Assert.assertEquals(driver.findElement(By.cssSelector("[data-testid='search-input']")).getAttribute("value"), "Taylor Swift");
+        driver.quit();
+    }
+
+    // Test 3: Submit a search and check the address.
+    @Test(priority = 3)
+    public void test3() throws InterruptedException {
+        System.out.println("Test 3");
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://open.spotify.com/search");
+        driver.manage().window().maximize();
+        Thread.sleep(2000);
+        driver.findElement(By.cssSelector("[data-testid='search-input']")).sendKeys("Taylor Swift", Keys.ENTER);
+        Thread.sleep(2000);
+        System.out.println("Search address: " + driver.getCurrentUrl());
+        Assert.assertTrue(driver.getCurrentUrl().contains("/search/"));
+        driver.quit();
+    }
+
+    // Test 4: Clear a search using the clear button.
+    @Test(priority = 4)
+    public void test4() throws InterruptedException {
+        System.out.println("Test 4");
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://open.spotify.com/search");
+        driver.manage().window().maximize();
+        Thread.sleep(2000);
+        driver.findElement(By.cssSelector("[data-testid='search-input']")).sendKeys("music");
+        driver.findElement(By.cssSelector("[data-testid='clear-button']")).click();
+        Assert.assertEquals(driver.findElement(By.cssSelector("[data-testid='search-input']")).getAttribute("value"), "");
+        driver.quit();
+    }
+
+    // Test 5: Check the browse categories on the search page.
+    @Test(priority = 5)
+    public void test5() throws InterruptedException {
+        System.out.println("Test 5");
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://open.spotify.com/search");
+        driver.manage().window().maximize();
+        Thread.sleep(2000);
+        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("Browse all"));
+        driver.quit();
+    }
+}
