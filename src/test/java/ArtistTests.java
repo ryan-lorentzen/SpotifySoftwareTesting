@@ -1,6 +1,8 @@
+import java.io.File;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -10,7 +12,9 @@ public class ArtistTests {
     @Test(priority = 1)
     public void test1() throws InterruptedException {
         System.out.println("Test 1");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -23,7 +27,9 @@ public class ArtistTests {
     @Test(priority = 2)
     public void test2() throws InterruptedException {
         System.out.println("Test 2");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -35,7 +41,9 @@ public class ArtistTests {
     @Test(priority = 3)
     public void test3() throws InterruptedException {
         System.out.println("Test 3");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -43,27 +51,38 @@ public class ArtistTests {
         driver.quit();
     }
 
-    // Test 4: Check the popular songs section.
+    // Test 4: Expand the artist's popular songs.
     @Test(priority = 4)
     public void test4() throws InterruptedException {
         System.out.println("Test 4");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("Popular"));
+        int before = driver.findElements(By.cssSelector("a[href*='/track/']")).size();
+        driver.findElement(By.xpath("//button[normalize-space()='See more']")).click();
+        Thread.sleep(2000);
+        int after = driver.findElements(By.cssSelector("a[href*='/track/']")).size();
         driver.quit();
+        System.out.println("Songs before: " + before + ", after: " + after);
+        Assert.assertTrue(after > before);
     }
 
-    // Test 5: Check the discography section.
+    // Test 5: Open the artist's discography.
     @Test(priority = 5)
     public void test5() throws InterruptedException {
         System.out.println("Test 5");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("Discography"));
+        driver.findElement(By.linkText("Discography")).click();
+        Thread.sleep(2000);
+        Assert.assertTrue(driver.getCurrentUrl().contains("/discography"));
         driver.quit();
     }
 }

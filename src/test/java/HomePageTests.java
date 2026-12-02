@@ -1,6 +1,8 @@
+import java.io.File;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -10,7 +12,9 @@ public class HomePageTests {
     @Test(priority = 1)
     public void test1() throws InterruptedException {
         System.out.println("Test 1");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -23,7 +27,9 @@ public class HomePageTests {
     @Test(priority = 2)
     public void test2() throws InterruptedException {
         System.out.println("Test 2");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -36,7 +42,9 @@ public class HomePageTests {
     @Test(priority = 3)
     public void test3() throws InterruptedException {
         System.out.println("Test 3");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -44,15 +52,17 @@ public class HomePageTests {
         driver.quit();
     }
 
-    // Test 4: Find the library heading.
+    // Test 4: Check that the account is signed in.
     @Test(priority = 4)
     public void test4() throws InterruptedException {
         System.out.println("Test 4");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.xpath("//h1[normalize-space()='Your Library']")).isDisplayed());
+        Assert.assertTrue(driver.findElement(By.cssSelector("[data-testid='user-widget-link']")).isDisplayed());
         driver.quit();
     }
 

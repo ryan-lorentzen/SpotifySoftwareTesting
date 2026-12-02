@@ -1,6 +1,8 @@
+import java.io.File;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -10,7 +12,9 @@ public class NavigationTests {
     @Test(priority = 1)
     public void test1() throws InterruptedException {
         System.out.println("Test 1");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/search");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -24,7 +28,9 @@ public class NavigationTests {
     @Test(priority = 2)
     public void test2() throws InterruptedException {
         System.out.println("Test 2");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -38,7 +44,9 @@ public class NavigationTests {
     @Test(priority = 3)
     public void test3() throws InterruptedException {
         System.out.println("Test 3");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -52,7 +60,9 @@ public class NavigationTests {
     @Test(priority = 4)
     public void test4() throws InterruptedException {
         System.out.println("Test 4");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -67,7 +77,9 @@ public class NavigationTests {
     @Test(priority = 5)
     public void test5() throws InterruptedException {
         System.out.println("Test 5");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);

@@ -1,6 +1,8 @@
+import java.io.File;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -10,7 +12,9 @@ public class PodcastTests {
     @Test(priority = 1)
     public void test1() throws InterruptedException {
         System.out.println("Test 1");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -23,7 +27,9 @@ public class PodcastTests {
     @Test(priority = 2)
     public void test2() throws InterruptedException {
         System.out.println("Test 2");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -35,7 +41,9 @@ public class PodcastTests {
     @Test(priority = 3)
     public void test3() throws InterruptedException {
         System.out.println("Test 3");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -43,27 +51,38 @@ public class PodcastTests {
         driver.quit();
     }
 
-    // Test 4: Check the podcast episode list.
+    // Test 4: Open an episode from the podcast page.
     @Test(priority = 4)
     public void test4() throws InterruptedException {
         System.out.println("Test 4");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("All Episodes"));
+        driver.findElement(By.cssSelector("a[href*='/episode/']")).click();
+        Thread.sleep(6000);
+        Assert.assertTrue(driver.getCurrentUrl().contains("/episode/"));
         driver.quit();
     }
 
-    // Test 5: Check that related podcasts are displayed.
+    // Test 5: Load more podcast episodes.
     @Test(priority = 5)
     public void test5() throws InterruptedException {
         System.out.println("Test 5");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("More podcasts like this"));
+        int before = driver.findElements(By.cssSelector("a[href*='/episode/']")).size();
+        driver.findElement(By.xpath("//button[normalize-space()='Load more episodes']")).click();
+        Thread.sleep(6000);
+        int after = driver.findElements(By.cssSelector("a[href*='/episode/']")).size();
+        System.out.println("Episodes before: " + before + ", after: " + after);
+        Assert.assertTrue(after > before);
         driver.quit();
     }
 }

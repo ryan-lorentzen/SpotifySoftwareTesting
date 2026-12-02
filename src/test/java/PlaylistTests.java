@@ -1,6 +1,8 @@
+import java.io.File;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -10,7 +12,9 @@ public class PlaylistTests {
     @Test(priority = 1)
     public void test1() throws InterruptedException {
         System.out.println("Test 1");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -23,7 +27,9 @@ public class PlaylistTests {
     @Test(priority = 2)
     public void test2() throws InterruptedException {
         System.out.println("Test 2");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -35,7 +41,9 @@ public class PlaylistTests {
     @Test(priority = 3)
     public void test3() throws InterruptedException {
         System.out.println("Test 3");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -47,7 +55,9 @@ public class PlaylistTests {
     @Test(priority = 4)
     public void test4() throws InterruptedException {
         System.out.println("Test 4");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
@@ -55,16 +65,26 @@ public class PlaylistTests {
         driver.quit();
     }
 
-    // Test 5: Check the playlist address.
+    // Test 5: Save a playlist and then remove it from the library.
     @Test(priority = 5)
     public void test5() throws InterruptedException {
         System.out.println("Test 5");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        System.out.println("Playlist address: " + driver.getCurrentUrl());
-        Assert.assertTrue(driver.getCurrentUrl().contains("/playlist/37i9dQZF1DXcBWIGoYBM5M"));
+        String originalState = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-label");
+        driver.findElement(By.cssSelector("[data-testid='add-button']")).click();
+        Thread.sleep(2000);
+        String changedState = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-label");
+        System.out.println("Playlist button before: " + originalState + ", after: " + changedState);
+        driver.findElement(By.cssSelector("[data-testid='add-button']")).click();
+        Thread.sleep(2000);
+        String restoredState = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-label");
         driver.quit();
+        Assert.assertNotEquals(changedState, originalState);
+        Assert.assertEquals(restoredState, originalState);
     }
 }
