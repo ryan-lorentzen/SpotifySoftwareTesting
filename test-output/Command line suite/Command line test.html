@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Command line test</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>40/0/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>39/1/0</td>
 </tr><tr>
-<td>Started on:</td><td>Tue Dec 01 20:42:55 EST 2026</td>
+<td>Started on:</td><td>Wed Dec 02 01:44:21 EST 2026</td>
 </tr>
-<tr><td>Total time:</td><td>188 seconds (188523 ms)</td>
+<tr><td>Total time:</td><td>197 seconds (197399 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -67,6 +67,92 @@ function toggleAllBoxes() {
 </tr>
 </table><p/>
 <small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='ArtistTests.test5()'><b>test5</b><br>Test class: ArtistTests</td>
+<td><div><pre>org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;link text&quot;,&quot;selector&quot;:&quot;Discography&quot;}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: &apos;4.27.0&apos;, revision: &apos;d6e718d134&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.12.1&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [718fd3cac455a76f56fa8f6b40bb9268, findElement {value=Discography, using=link text}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.91 (c5a71dfdfc36..., userDataDir: C:\Users\rlore\IdeaProjects...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64443}, goog:processID: 25684, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64443/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 718fd3cac455a76f56fa8f6b40bb9268
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:368)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:362)
+	at ArtistTests.test5(ArtistTests.java:83)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at RunAllTests.main(RunAllTests.java:17)
+... Removed 25 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace167013780", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace167013780'><pre>org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;link text&quot;,&quot;selector&quot;:&quot;Discography&quot;}
+  (Session info: chrome=158.0.8127.88)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: &apos;4.27.0&apos;, revision: &apos;d6e718d134&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.12.1&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [718fd3cac455a76f56fa8f6b40bb9268, findElement {value=Discography, using=link text}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.88, chrome: {chromedriverVersion: 158.0.8127.91 (c5a71dfdfc36..., userDataDir: C:\Users\rlore\IdeaProjects...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64443}, goog:processID: 25684, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64443/devtoo..., se:cdpVersion: 158.0.8127.88, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 718fd3cac455a76f56fa8f6b40bb9268
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:368)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:362)
+	at ArtistTests.test5(ArtistTests.java:83)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:739)
+	at org.testng.TestRunner.run(TestRunner.java:614)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at RunAllTests.main(RunAllTests.java:17)
+</pre></div></td>
+<td>2</td>
+<td>ArtistTests@2de8284b</td></tr>
+</table><p>
 <table width='100%' border='1' class='invocation-passed'>
 <tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
 <tr><td><b>Test method</b></td>
@@ -76,205 +162,200 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='ArtistTests.test1()'><b>test1</b><br>Test class: ArtistTests</td>
-<td></td>
-<td>3</td>
-<td>ArtistTests@5f3a4b84</td></tr>
-<tr>
-<td title='SearchTests.test5()'><b>test5</b><br>Test class: SearchTests</td>
-<td></td>
-<td>3</td>
-<td>SearchTests@5bcea91b</td></tr>
-<tr>
-<td title='AlbumTests.test5()'><b>test5</b><br>Test class: AlbumTests</td>
-<td></td>
-<td>4</td>
-<td>AlbumTests@27f723</td></tr>
-<tr>
-<td title='PodcastTests.test2()'><b>test2</b><br>Test class: PodcastTests</td>
-<td></td>
-<td>5</td>
-<td>PodcastTests@44c8afef</td></tr>
-<tr>
-<td title='TrackTests.test4()'><b>test4</b><br>Test class: TrackTests</td>
-<td></td>
-<td>4</td>
-<td>TrackTests@4923ab24</td></tr>
-<tr>
-<td title='HomePageTests.test3()'><b>test3</b><br>Test class: HomePageTests</td>
-<td></td>
-<td>3</td>
-<td>HomePageTests@45820e51</td></tr>
-<tr>
-<td title='PlaylistTests.test2()'><b>test2</b><br>Test class: PlaylistTests</td>
-<td></td>
-<td>3</td>
-<td>PlaylistTests@670b40af</td></tr>
-<tr>
-<td title='HomePageTests.test2()'><b>test2</b><br>Test class: HomePageTests</td>
-<td></td>
-<td>4</td>
-<td>HomePageTests@45820e51</td></tr>
-<tr>
-<td title='PodcastTests.test1()'><b>test1</b><br>Test class: PodcastTests</td>
-<td></td>
-<td>3</td>
-<td>PodcastTests@44c8afef</td></tr>
-<tr>
-<td title='ArtistTests.test5()'><b>test5</b><br>Test class: ArtistTests</td>
-<td></td>
-<td>4</td>
-<td>ArtistTests@5f3a4b84</td></tr>
-<tr>
-<td title='HomePageTests.test5()'><b>test5</b><br>Test class: HomePageTests</td>
-<td></td>
-<td>5</td>
-<td>HomePageTests@45820e51</td></tr>
-<tr>
 <td title='PodcastTests.test3()'><b>test3</b><br>Test class: PodcastTests</td>
 <td></td>
-<td>4</td>
-<td>PodcastTests@44c8afef</td></tr>
-<tr>
-<td title='SearchTests.test3()'><b>test3</b><br>Test class: SearchTests</td>
-<td></td>
-<td>6</td>
-<td>SearchTests@5bcea91b</td></tr>
-<tr>
-<td title='PlaylistTests.test1()'><b>test1</b><br>Test class: PlaylistTests</td>
-<td></td>
-<td>3</td>
-<td>PlaylistTests@670b40af</td></tr>
-<tr>
-<td title='TrackTests.test5()'><b>test5</b><br>Test class: TrackTests</td>
-<td></td>
-<td>4</td>
-<td>TrackTests@4923ab24</td></tr>
-<tr>
-<td title='NavigationTests.test2()'><b>test2</b><br>Test class: NavigationTests</td>
-<td></td>
-<td>7</td>
-<td>NavigationTests@7b69c6ba</td></tr>
-<tr>
-<td title='SearchTests.test2()'><b>test2</b><br>Test class: SearchTests</td>
-<td></td>
-<td>3</td>
-<td>SearchTests@5bcea91b</td></tr>
-<tr>
-<td title='HomePageTests.test4()'><b>test4</b><br>Test class: HomePageTests</td>
-<td></td>
-<td>4</td>
-<td>HomePageTests@45820e51</td></tr>
-<tr>
-<td title='NavigationTests.test5()'><b>test5</b><br>Test class: NavigationTests</td>
-<td></td>
-<td>6</td>
-<td>NavigationTests@7b69c6ba</td></tr>
-<tr>
-<td title='AlbumTests.test1()'><b>test1</b><br>Test class: AlbumTests</td>
-<td></td>
-<td>3</td>
-<td>AlbumTests@27f723</td></tr>
-<tr>
-<td title='PlaylistTests.test5()'><b>test5</b><br>Test class: PlaylistTests</td>
-<td></td>
-<td>3</td>
-<td>PlaylistTests@670b40af</td></tr>
-<tr>
-<td title='NavigationTests.test3()'><b>test3</b><br>Test class: NavigationTests</td>
-<td></td>
-<td>5</td>
-<td>NavigationTests@7b69c6ba</td></tr>
-<tr>
-<td title='TrackTests.test1()'><b>test1</b><br>Test class: TrackTests</td>
-<td></td>
-<td>3</td>
-<td>TrackTests@4923ab24</td></tr>
-<tr>
-<td title='TrackTests.test3()'><b>test3</b><br>Test class: TrackTests</td>
-<td></td>
-<td>5</td>
-<td>TrackTests@4923ab24</td></tr>
+<td>2</td>
+<td>PodcastTests@7e0e6aa2</td></tr>
 <tr>
 <td title='PodcastTests.test5()'><b>test5</b><br>Test class: PodcastTests</td>
 <td></td>
-<td>4</td>
-<td>PodcastTests@44c8afef</td></tr>
+<td>8</td>
+<td>PodcastTests@7e0e6aa2</td></tr>
 <tr>
-<td title='TrackTests.test2()'><b>test2</b><br>Test class: TrackTests</td>
+<td title='NavigationTests.test2()'><b>test2</b><br>Test class: NavigationTests</td>
 <td></td>
 <td>4</td>
-<td>TrackTests@4923ab24</td></tr>
+<td>NavigationTests@365185bd</td></tr>
 <tr>
-<td title='PodcastTests.test4()'><b>test4</b><br>Test class: PodcastTests</td>
+<td title='HomePageTests.test4()'><b>test4</b><br>Test class: HomePageTests</td>
 <td></td>
-<td>4</td>
-<td>PodcastTests@44c8afef</td></tr>
-<tr>
-<td title='NavigationTests.test1()'><b>test1</b><br>Test class: NavigationTests</td>
-<td></td>
-<td>5</td>
-<td>NavigationTests@7b69c6ba</td></tr>
-<tr>
-<td title='AlbumTests.test2()'><b>test2</b><br>Test class: AlbumTests</td>
-<td></td>
-<td>3</td>
-<td>AlbumTests@27f723</td></tr>
-<tr>
-<td title='PlaylistTests.test3()'><b>test3</b><br>Test class: PlaylistTests</td>
-<td></td>
-<td>4</td>
-<td>PlaylistTests@670b40af</td></tr>
-<tr>
-<td title='HomePageTests.test1()'><b>test1</b><br>Test class: HomePageTests</td>
-<td></td>
-<td>4</td>
-<td>HomePageTests@45820e51</td></tr>
-<tr>
-<td title='SearchTests.test1()'><b>test1</b><br>Test class: SearchTests</td>
-<td></td>
-<td>4</td>
-<td>SearchTests@5bcea91b</td></tr>
-<tr>
-<td title='ArtistTests.test3()'><b>test3</b><br>Test class: ArtistTests</td>
-<td></td>
-<td>4</td>
-<td>ArtistTests@5f3a4b84</td></tr>
-<tr>
-<td title='ArtistTests.test2()'><b>test2</b><br>Test class: ArtistTests</td>
-<td></td>
-<td>4</td>
-<td>ArtistTests@5f3a4b84</td></tr>
-<tr>
-<td title='ArtistTests.test4()'><b>test4</b><br>Test class: ArtistTests</td>
-<td></td>
-<td>5</td>
-<td>ArtistTests@5f3a4b84</td></tr>
-<tr>
-<td title='AlbumTests.test4()'><b>test4</b><br>Test class: AlbumTests</td>
-<td></td>
-<td>4</td>
-<td>AlbumTests@27f723</td></tr>
-<tr>
-<td title='NavigationTests.test4()'><b>test4</b><br>Test class: NavigationTests</td>
-<td></td>
-<td>6</td>
-<td>NavigationTests@7b69c6ba</td></tr>
-<tr>
-<td title='SearchTests.test4()'><b>test4</b><br>Test class: SearchTests</td>
-<td></td>
-<td>3</td>
-<td>SearchTests@5bcea91b</td></tr>
-<tr>
-<td title='PlaylistTests.test4()'><b>test4</b><br>Test class: PlaylistTests</td>
-<td></td>
-<td>4</td>
-<td>PlaylistTests@670b40af</td></tr>
+<td>2</td>
+<td>HomePageTests@75881071</td></tr>
 <tr>
 <td title='AlbumTests.test3()'><b>test3</b><br>Test class: AlbumTests</td>
 <td></td>
-<td>3</td>
-<td>AlbumTests@27f723</td></tr>
+<td>2</td>
+<td>AlbumTests@396e2f39</td></tr>
+<tr>
+<td title='PlaylistTests.test2()'><b>test2</b><br>Test class: PlaylistTests</td>
+<td></td>
+<td>2</td>
+<td>PlaylistTests@a74868d</td></tr>
+<tr>
+<td title='SearchTests.test5()'><b>test5</b><br>Test class: SearchTests</td>
+<td></td>
+<td>2</td>
+<td>SearchTests@78ac1102</td></tr>
+<tr>
+<td title='HomePageTests.test5()'><b>test5</b><br>Test class: HomePageTests</td>
+<td></td>
+<td>6</td>
+<td>HomePageTests@75881071</td></tr>
+<tr>
+<td title='HomePageTests.test1()'><b>test1</b><br>Test class: HomePageTests</td>
+<td></td>
+<td>2</td>
+<td>HomePageTests@75881071</td></tr>
+<tr>
+<td title='TrackTests.test4()'><b>test4</b><br>Test class: TrackTests</td>
+<td></td>
+<td>16</td>
+<td>TrackTests@12c8a2c0</td></tr>
+<tr>
+<td title='NavigationTests.test5()'><b>test5</b><br>Test class: NavigationTests</td>
+<td></td>
+<td>4</td>
+<td>NavigationTests@365185bd</td></tr>
+<tr>
+<td title='ArtistTests.test3()'><b>test3</b><br>Test class: ArtistTests</td>
+<td></td>
+<td>2</td>
+<td>ArtistTests@2de8284b</td></tr>
+<tr>
+<td title='AlbumTests.test1()'><b>test1</b><br>Test class: AlbumTests</td>
+<td></td>
+<td>2</td>
+<td>AlbumTests@396e2f39</td></tr>
+<tr>
+<td title='HomePageTests.test2()'><b>test2</b><br>Test class: HomePageTests</td>
+<td></td>
+<td>2</td>
+<td>HomePageTests@75881071</td></tr>
+<tr>
+<td title='PodcastTests.test4()'><b>test4</b><br>Test class: PodcastTests</td>
+<td></td>
+<td>8</td>
+<td>PodcastTests@7e0e6aa2</td></tr>
+<tr>
+<td title='NavigationTests.test4()'><b>test4</b><br>Test class: NavigationTests</td>
+<td></td>
+<td>4</td>
+<td>NavigationTests@365185bd</td></tr>
+<tr>
+<td title='NavigationTests.test3()'><b>test3</b><br>Test class: NavigationTests</td>
+<td></td>
+<td>4</td>
+<td>NavigationTests@365185bd</td></tr>
+<tr>
+<td title='ArtistTests.test1()'><b>test1</b><br>Test class: ArtistTests</td>
+<td></td>
+<td>2</td>
+<td>ArtistTests@2de8284b</td></tr>
+<tr>
+<td title='SearchTests.test2()'><b>test2</b><br>Test class: SearchTests</td>
+<td></td>
+<td>2</td>
+<td>SearchTests@78ac1102</td></tr>
+<tr>
+<td title='PlaylistTests.test5()'><b>test5</b><br>Test class: PlaylistTests</td>
+<td></td>
+<td>6</td>
+<td>PlaylistTests@a74868d</td></tr>
+<tr>
+<td title='TrackTests.test2()'><b>test2</b><br>Test class: TrackTests</td>
+<td></td>
+<td>2</td>
+<td>TrackTests@12c8a2c0</td></tr>
+<tr>
+<td title='PodcastTests.test2()'><b>test2</b><br>Test class: PodcastTests</td>
+<td></td>
+<td>2</td>
+<td>PodcastTests@7e0e6aa2</td></tr>
+<tr>
+<td title='TrackTests.test5()'><b>test5</b><br>Test class: TrackTests</td>
+<td></td>
+<td>17</td>
+<td>TrackTests@12c8a2c0</td></tr>
+<tr>
+<td title='PodcastTests.test1()'><b>test1</b><br>Test class: PodcastTests</td>
+<td></td>
+<td>2</td>
+<td>PodcastTests@7e0e6aa2</td></tr>
+<tr>
+<td title='NavigationTests.test1()'><b>test1</b><br>Test class: NavigationTests</td>
+<td></td>
+<td>4</td>
+<td>NavigationTests@365185bd</td></tr>
+<tr>
+<td title='HomePageTests.test3()'><b>test3</b><br>Test class: HomePageTests</td>
+<td></td>
+<td>2</td>
+<td>HomePageTests@75881071</td></tr>
+<tr>
+<td title='AlbumTests.test4()'><b>test4</b><br>Test class: AlbumTests</td>
+<td></td>
+<td>2</td>
+<td>AlbumTests@396e2f39</td></tr>
+<tr>
+<td title='TrackTests.test1()'><b>test1</b><br>Test class: TrackTests</td>
+<td></td>
+<td>2</td>
+<td>TrackTests@12c8a2c0</td></tr>
+<tr>
+<td title='ArtistTests.test2()'><b>test2</b><br>Test class: ArtistTests</td>
+<td></td>
+<td>2</td>
+<td>ArtistTests@2de8284b</td></tr>
+<tr>
+<td title='TrackTests.test3()'><b>test3</b><br>Test class: TrackTests</td>
+<td></td>
+<td>6</td>
+<td>TrackTests@12c8a2c0</td></tr>
+<tr>
+<td title='AlbumTests.test5()'><b>test5</b><br>Test class: AlbumTests</td>
+<td></td>
+<td>8</td>
+<td>AlbumTests@396e2f39</td></tr>
+<tr>
+<td title='SearchTests.test1()'><b>test1</b><br>Test class: SearchTests</td>
+<td></td>
+<td>2</td>
+<td>SearchTests@78ac1102</td></tr>
+<tr>
+<td title='ArtistTests.test4()'><b>test4</b><br>Test class: ArtistTests</td>
+<td></td>
+<td>4</td>
+<td>ArtistTests@2de8284b</td></tr>
+<tr>
+<td title='SearchTests.test3()'><b>test3</b><br>Test class: SearchTests</td>
+<td></td>
+<td>10</td>
+<td>SearchTests@78ac1102</td></tr>
+<tr>
+<td title='AlbumTests.test2()'><b>test2</b><br>Test class: AlbumTests</td>
+<td></td>
+<td>4</td>
+<td>AlbumTests@396e2f39</td></tr>
+<tr>
+<td title='PlaylistTests.test3()'><b>test3</b><br>Test class: PlaylistTests</td>
+<td></td>
+<td>2</td>
+<td>PlaylistTests@a74868d</td></tr>
+<tr>
+<td title='SearchTests.test4()'><b>test4</b><br>Test class: SearchTests</td>
+<td></td>
+<td>2</td>
+<td>SearchTests@78ac1102</td></tr>
+<tr>
+<td title='PlaylistTests.test4()'><b>test4</b><br>Test class: PlaylistTests</td>
+<td></td>
+<td>2</td>
+<td>PlaylistTests@a74868d</td></tr>
+<tr>
+<td title='PlaylistTests.test1()'><b>test1</b><br>Test class: PlaylistTests</td>
+<td></td>
+<td>2</td>
+<td>PlaylistTests@a74868d</td></tr>
 </table><p>
 </body>
 </html>
