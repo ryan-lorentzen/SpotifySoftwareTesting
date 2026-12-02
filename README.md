@@ -9,7 +9,7 @@ An end-to-end testing project for Spotify's public web player using Java, Seleni
 - **ArtistTests.java:** Checks Taylor Swift's artist page, including her name, monthly listeners, popular songs, and discography.
 - **AlbumTests.java:** Checks the Global Warming album page, including its artist, release year, song count, and track list.
 - **PlaylistTests.java:** Checks the Today’s Top Hits playlist page, its public status, song count, track list, and address.
-- **TrackTests.java:** Checks the Never Gonna Give You Up song page, including its artist, album, duration, and recommendations.
+- **TrackTests.java:** Checks a song page's title, artist, album, and duration. It also uses the saved profile to play and pause a song.
 - **PodcastTests.java:** Checks The Joe Rogan Experience podcast page, including its host, description, episode list, and related podcasts.
 - **NavigationTests.java:** Checks navigation between the home, search, and podcast pages, including the browser's back and forward buttons.
 
@@ -39,4 +39,4 @@ password: TestAccountPassword!
 
 To save a signed-in session, open `src/test/java/SignInToSpotify.java` in IntelliJ and click the green Run arrow next to `main`. Sign in and complete any verification in the Chrome window, then click the Run console and press Enter to close Chrome. The session is stored in the `spotify-test-profile` folder, which is excluded from Git.
 
-Search test 3 uses the saved session; the other tests have not been connected yet. If Spotify signs the account out later, run `SignInToSpotify` again. Close the setup Chrome window before running the signed-in test.
+Search test 3 and track test 5 use the saved session; the other tests have not been connected yet. If Spotify signs the account out later, run `SignInToSpotify` again. Close the setup Chrome window before running the signed-in tests.
