@@ -2,182 +2,182 @@
 <testng-results ignored="0" total="40" passed="40" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-11-22T20:16:57 EST" name="Command line suite" finished-at="2026-11-22T20:20:11 EST" duration-ms="193163">
+  <suite started-at="2026-12-01T20:42:55 EST" name="Command line suite" finished-at="2026-12-01T20:46:04 EST" duration-ms="188523">
     <groups>
     </groups>
-    <test started-at="2026-11-22T20:16:57 EST" name="Command line test" finished-at="2026-11-22T20:20:11 EST" duration-ms="193163">
+    <test started-at="2026-12-01T20:42:55 EST" name="Command line test" finished-at="2026-12-01T20:46:04 EST" duration-ms="188523">
       <class name="AlbumTests">
-        <test-method signature="test1()[pri:1, instance:AlbumTests@654bda8]" started-at="2026-11-22T20:18:05 EST" name="test1" finished-at="2026-11-22T20:18:10 EST" duration-ms="4681" status="PASS">
+        <test-method signature="test1()[pri:1, instance:AlbumTests@27f723]" started-at="2026-12-01T20:44:03 EST" name="test1" finished-at="2026-12-01T20:44:07 EST" duration-ms="3685" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:AlbumTests@654bda8]" started-at="2026-11-22T20:18:10 EST" name="test2" finished-at="2026-11-22T20:18:15 EST" duration-ms="4947" status="PASS">
+        <test-method signature="test2()[pri:2, instance:AlbumTests@27f723]" started-at="2026-12-01T20:44:07 EST" name="test2" finished-at="2026-12-01T20:44:11 EST" duration-ms="3972" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:AlbumTests@654bda8]" started-at="2026-11-22T20:18:15 EST" name="test3" finished-at="2026-11-22T20:18:19 EST" duration-ms="3898" status="PASS">
+        <test-method signature="test3()[pri:3, instance:AlbumTests@27f723]" started-at="2026-12-01T20:44:11 EST" name="test3" finished-at="2026-12-01T20:44:15 EST" duration-ms="3852" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:AlbumTests@654bda8]" started-at="2026-11-22T20:18:19 EST" name="test4" finished-at="2026-11-22T20:18:23 EST" duration-ms="3844" status="PASS">
+        <test-method signature="test4()[pri:4, instance:AlbumTests@27f723]" started-at="2026-12-01T20:44:15 EST" name="test4" finished-at="2026-12-01T20:44:20 EST" duration-ms="4832" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:AlbumTests@654bda8]" started-at="2026-11-22T20:18:23 EST" name="test5" finished-at="2026-11-22T20:18:29 EST" duration-ms="6537" status="PASS">
+        <test-method signature="test5()[pri:5, instance:AlbumTests@27f723]" started-at="2026-12-01T20:44:20 EST" name="test5" finished-at="2026-12-01T20:44:25 EST" duration-ms="4865" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->
       </class> <!-- AlbumTests -->
       <class name="TrackTests">
-        <test-method signature="test1()[pri:1, instance:TrackTests@1e475500]" started-at="2026-11-22T20:18:50 EST" name="test1" finished-at="2026-11-22T20:18:54 EST" duration-ms="3841" status="PASS">
+        <test-method signature="test1()[pri:1, instance:TrackTests@4923ab24]" started-at="2026-12-01T20:44:45 EST" name="test1" finished-at="2026-12-01T20:44:49 EST" duration-ms="3764" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:TrackTests@1e475500]" started-at="2026-11-22T20:18:54 EST" name="test2" finished-at="2026-11-22T20:18:58 EST" duration-ms="4094" status="PASS">
+        <test-method signature="test2()[pri:2, instance:TrackTests@4923ab24]" started-at="2026-12-01T20:44:49 EST" name="test2" finished-at="2026-12-01T20:44:54 EST" duration-ms="4860" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:TrackTests@1e475500]" started-at="2026-11-22T20:18:58 EST" name="test3" finished-at="2026-11-22T20:19:03 EST" duration-ms="4941" status="PASS">
+        <test-method signature="test3()[pri:3, instance:TrackTests@4923ab24]" started-at="2026-12-01T20:44:54 EST" name="test3" finished-at="2026-12-01T20:44:59 EST" duration-ms="5053" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:TrackTests@1e475500]" started-at="2026-11-22T20:19:03 EST" name="test4" finished-at="2026-11-22T20:19:08 EST" duration-ms="5518" status="PASS">
+        <test-method signature="test4()[pri:4, instance:TrackTests@4923ab24]" started-at="2026-12-01T20:44:59 EST" name="test4" finished-at="2026-12-01T20:45:03 EST" duration-ms="4622" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:TrackTests@1e475500]" started-at="2026-11-22T20:19:08 EST" name="test5" finished-at="2026-11-22T20:19:13 EST" duration-ms="5187" status="PASS">
+        <test-method signature="test5()[pri:5, instance:TrackTests@4923ab24]" started-at="2026-12-01T20:45:03 EST" name="test5" finished-at="2026-12-01T20:45:08 EST" duration-ms="4939" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->
       </class> <!-- TrackTests -->
       <class name="PlaylistTests">
-        <test-method signature="test1()[pri:1, instance:PlaylistTests@3144f24f]" started-at="2026-11-22T20:18:29 EST" name="test1" finished-at="2026-11-22T20:18:33 EST" duration-ms="3790" status="PASS">
+        <test-method signature="test1()[pri:1, instance:PlaylistTests@670b40af]" started-at="2026-12-01T20:44:25 EST" name="test1" finished-at="2026-12-01T20:44:28 EST" duration-ms="3687" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:PlaylistTests@3144f24f]" started-at="2026-11-22T20:18:33 EST" name="test2" finished-at="2026-11-22T20:18:37 EST" duration-ms="3955" status="PASS">
+        <test-method signature="test2()[pri:2, instance:PlaylistTests@670b40af]" started-at="2026-12-01T20:44:28 EST" name="test2" finished-at="2026-12-01T20:44:32 EST" duration-ms="3910" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:PlaylistTests@3144f24f]" started-at="2026-11-22T20:18:37 EST" name="test3" finished-at="2026-11-22T20:18:42 EST" duration-ms="5074" status="PASS">
+        <test-method signature="test3()[pri:3, instance:PlaylistTests@670b40af]" started-at="2026-12-01T20:44:32 EST" name="test3" finished-at="2026-12-01T20:44:37 EST" duration-ms="4568" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:PlaylistTests@3144f24f]" started-at="2026-11-22T20:18:42 EST" name="test4" finished-at="2026-11-22T20:18:46 EST" duration-ms="4038" status="PASS">
+        <test-method signature="test4()[pri:4, instance:PlaylistTests@670b40af]" started-at="2026-12-01T20:44:37 EST" name="test4" finished-at="2026-12-01T20:44:41 EST" duration-ms="4498" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:PlaylistTests@3144f24f]" started-at="2026-11-22T20:18:46 EST" name="test5" finished-at="2026-11-22T20:18:50 EST" duration-ms="3667" status="PASS">
+        <test-method signature="test5()[pri:5, instance:PlaylistTests@670b40af]" started-at="2026-12-01T20:44:41 EST" name="test5" finished-at="2026-12-01T20:44:45 EST" duration-ms="3747" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->
       </class> <!-- PlaylistTests -->
       <class name="PodcastTests">
-        <test-method signature="test1()[pri:1, instance:PodcastTests@16b8dc48]" started-at="2026-11-22T20:19:13 EST" name="test1" finished-at="2026-11-22T20:19:17 EST" duration-ms="3747" status="PASS">
+        <test-method signature="test1()[pri:1, instance:PodcastTests@44c8afef]" started-at="2026-12-01T20:45:08 EST" name="test1" finished-at="2026-12-01T20:45:12 EST" duration-ms="3705" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:PodcastTests@16b8dc48]" started-at="2026-11-22T20:19:17 EST" name="test2" finished-at="2026-11-22T20:19:22 EST" duration-ms="5307" status="PASS">
+        <test-method signature="test2()[pri:2, instance:PodcastTests@44c8afef]" started-at="2026-12-01T20:45:12 EST" name="test2" finished-at="2026-12-01T20:45:17 EST" duration-ms="5130" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:PodcastTests@16b8dc48]" started-at="2026-11-22T20:19:22 EST" name="test3" finished-at="2026-11-22T20:19:26 EST" duration-ms="3963" status="PASS">
+        <test-method signature="test3()[pri:3, instance:PodcastTests@44c8afef]" started-at="2026-12-01T20:45:17 EST" name="test3" finished-at="2026-12-01T20:45:22 EST" duration-ms="4961" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:PodcastTests@16b8dc48]" started-at="2026-11-22T20:19:26 EST" name="test4" finished-at="2026-11-22T20:19:30 EST" duration-ms="3980" status="PASS">
+        <test-method signature="test4()[pri:4, instance:PodcastTests@44c8afef]" started-at="2026-12-01T20:45:22 EST" name="test4" finished-at="2026-12-01T20:45:27 EST" duration-ms="4698" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:PodcastTests@16b8dc48]" started-at="2026-11-22T20:19:30 EST" name="test5" finished-at="2026-11-22T20:19:35 EST" duration-ms="4616" status="PASS">
+        <test-method signature="test5()[pri:5, instance:PodcastTests@44c8afef]" started-at="2026-12-01T20:45:27 EST" name="test5" finished-at="2026-12-01T20:45:31 EST" duration-ms="4792" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->
       </class> <!-- PodcastTests -->
       <class name="SearchTests">
-        <test-method signature="test1()[pri:1, instance:SearchTests@15475d6a]" started-at="2026-11-22T20:17:20 EST" name="test1" finished-at="2026-11-22T20:17:25 EST" duration-ms="4723" status="PASS">
+        <test-method signature="test1()[pri:1, instance:SearchTests@5bcea91b]" started-at="2026-12-01T20:43:18 EST" name="test1" finished-at="2026-12-01T20:43:23 EST" duration-ms="4690" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:SearchTests@15475d6a]" started-at="2026-11-22T20:17:25 EST" name="test2" finished-at="2026-11-22T20:17:28 EST" duration-ms="3766" status="PASS">
+        <test-method signature="test2()[pri:2, instance:SearchTests@5bcea91b]" started-at="2026-12-01T20:43:23 EST" name="test2" finished-at="2026-12-01T20:43:27 EST" duration-ms="3766" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:SearchTests@15475d6a]" started-at="2026-11-22T20:17:28 EST" name="test3" finished-at="2026-11-22T20:17:35 EST" duration-ms="6842" status="PASS">
+        <test-method signature="test3()[pri:3, instance:SearchTests@5bcea91b]" started-at="2026-12-01T20:43:27 EST" name="test3" finished-at="2026-12-01T20:43:34 EST" duration-ms="6797" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:SearchTests@15475d6a]" started-at="2026-11-22T20:17:35 EST" name="test4" finished-at="2026-11-22T20:17:40 EST" duration-ms="4848" status="PASS">
+        <test-method signature="test4()[pri:4, instance:SearchTests@5bcea91b]" started-at="2026-12-01T20:43:34 EST" name="test4" finished-at="2026-12-01T20:43:38 EST" duration-ms="3823" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:SearchTests@15475d6a]" started-at="2026-11-22T20:17:40 EST" name="test5" finished-at="2026-11-22T20:17:44 EST" duration-ms="3921" status="PASS">
+        <test-method signature="test5()[pri:5, instance:SearchTests@5bcea91b]" started-at="2026-12-01T20:43:38 EST" name="test5" finished-at="2026-12-01T20:43:41 EST" duration-ms="3870" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->
       </class> <!-- SearchTests -->
       <class name="HomePageTests">
-        <test-method signature="test1()[pri:1, instance:HomePageTests@537e0c5b]" started-at="2026-11-22T20:16:57 EST" name="test1" finished-at="2026-11-22T20:17:02 EST" duration-ms="4417" status="PASS">
+        <test-method signature="test1()[pri:1, instance:HomePageTests@45820e51]" started-at="2026-12-01T20:42:55 EST" name="test1" finished-at="2026-12-01T20:42:59 EST" duration-ms="4125" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:HomePageTests@537e0c5b]" started-at="2026-11-22T20:17:02 EST" name="test2" finished-at="2026-11-22T20:17:07 EST" duration-ms="4672" status="PASS">
+        <test-method signature="test2()[pri:2, instance:HomePageTests@45820e51]" started-at="2026-12-01T20:42:59 EST" name="test2" finished-at="2026-12-01T20:43:04 EST" duration-ms="4816" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:HomePageTests@537e0c5b]" started-at="2026-11-22T20:17:07 EST" name="test3" finished-at="2026-11-22T20:17:10 EST" duration-ms="3714" status="PASS">
+        <test-method signature="test3()[pri:3, instance:HomePageTests@45820e51]" started-at="2026-12-01T20:43:04 EST" name="test3" finished-at="2026-12-01T20:43:08 EST" duration-ms="3780" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:HomePageTests@537e0c5b]" started-at="2026-11-22T20:17:10 EST" name="test4" finished-at="2026-11-22T20:17:15 EST" duration-ms="4796" status="PASS">
+        <test-method signature="test4()[pri:4, instance:HomePageTests@45820e51]" started-at="2026-12-01T20:43:08 EST" name="test4" finished-at="2026-12-01T20:43:12 EST" duration-ms="4425" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:HomePageTests@537e0c5b]" started-at="2026-11-22T20:17:15 EST" name="test5" finished-at="2026-11-22T20:17:20 EST" duration-ms="4791" status="PASS">
+        <test-method signature="test5()[pri:5, instance:HomePageTests@45820e51]" started-at="2026-12-01T20:43:12 EST" name="test5" finished-at="2026-12-01T20:43:18 EST" duration-ms="5974" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->
       </class> <!-- HomePageTests -->
       <class name="ArtistTests">
-        <test-method signature="test1()[pri:1, instance:ArtistTests@6c5c856d]" started-at="2026-11-22T20:17:44 EST" name="test1" finished-at="2026-11-22T20:17:48 EST" duration-ms="3746" status="PASS">
+        <test-method signature="test1()[pri:1, instance:ArtistTests@5f3a4b84]" started-at="2026-12-01T20:43:41 EST" name="test1" finished-at="2026-12-01T20:43:45 EST" duration-ms="3768" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:ArtistTests@6c5c856d]" started-at="2026-11-22T20:17:48 EST" name="test2" finished-at="2026-11-22T20:17:52 EST" duration-ms="4094" status="PASS">
+        <test-method signature="test2()[pri:2, instance:ArtistTests@5f3a4b84]" started-at="2026-12-01T20:43:45 EST" name="test2" finished-at="2026-12-01T20:43:50 EST" duration-ms="4949" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:ArtistTests@6c5c856d]" started-at="2026-11-22T20:17:52 EST" name="test3" finished-at="2026-11-22T20:17:57 EST" duration-ms="5229" status="PASS">
+        <test-method signature="test3()[pri:3, instance:ArtistTests@5f3a4b84]" started-at="2026-12-01T20:43:50 EST" name="test3" finished-at="2026-12-01T20:43:54 EST" duration-ms="4128" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:ArtistTests@6c5c856d]" started-at="2026-11-22T20:17:57 EST" name="test4" finished-at="2026-11-22T20:18:01 EST" duration-ms="4191" status="PASS">
+        <test-method signature="test4()[pri:4, instance:ArtistTests@5f3a4b84]" started-at="2026-12-01T20:43:54 EST" name="test4" finished-at="2026-12-01T20:43:59 EST" duration-ms="5036" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:ArtistTests@6c5c856d]" started-at="2026-11-22T20:18:01 EST" name="test5" finished-at="2026-11-22T20:18:05 EST" duration-ms="4156" status="PASS">
+        <test-method signature="test5()[pri:5, instance:ArtistTests@5f3a4b84]" started-at="2026-12-01T20:43:59 EST" name="test5" finished-at="2026-12-01T20:44:03 EST" duration-ms="4060" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->
       </class> <!-- ArtistTests -->
       <class name="NavigationTests">
-        <test-method signature="test1()[pri:1, instance:NavigationTests@35a29aca]" started-at="2026-11-22T20:19:35 EST" name="test1" finished-at="2026-11-22T20:19:42 EST" duration-ms="7009" status="PASS">
+        <test-method signature="test1()[pri:1, instance:NavigationTests@7b69c6ba]" started-at="2026-12-01T20:45:31 EST" name="test1" finished-at="2026-12-01T20:45:37 EST" duration-ms="5897" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test1 -->
-        <test-method signature="test2()[pri:2, instance:NavigationTests@35a29aca]" started-at="2026-11-22T20:19:42 EST" name="test2" finished-at="2026-11-22T20:19:50 EST" duration-ms="7533" status="PASS">
+        <test-method signature="test2()[pri:2, instance:NavigationTests@7b69c6ba]" started-at="2026-12-01T20:45:37 EST" name="test2" finished-at="2026-12-01T20:45:44 EST" duration-ms="7039" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test2 -->
-        <test-method signature="test3()[pri:3, instance:NavigationTests@35a29aca]" started-at="2026-11-22T20:19:50 EST" name="test3" finished-at="2026-11-22T20:19:56 EST" duration-ms="6022" status="PASS">
+        <test-method signature="test3()[pri:3, instance:NavigationTests@7b69c6ba]" started-at="2026-12-01T20:45:44 EST" name="test3" finished-at="2026-12-01T20:45:50 EST" duration-ms="5817" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test3 -->
-        <test-method signature="test4()[pri:4, instance:NavigationTests@35a29aca]" started-at="2026-11-22T20:19:56 EST" name="test4" finished-at="2026-11-22T20:20:03 EST" duration-ms="7437" status="PASS">
+        <test-method signature="test4()[pri:4, instance:NavigationTests@7b69c6ba]" started-at="2026-12-01T20:45:50 EST" name="test4" finished-at="2026-12-01T20:45:57 EST" duration-ms="6841" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test4 -->
-        <test-method signature="test5()[pri:5, instance:NavigationTests@35a29aca]" started-at="2026-11-22T20:20:03 EST" name="test5" finished-at="2026-11-22T20:20:11 EST" duration-ms="7586" status="PASS">
+        <test-method signature="test5()[pri:5, instance:NavigationTests@7b69c6ba]" started-at="2026-12-01T20:45:57 EST" name="test5" finished-at="2026-12-01T20:46:04 EST" duration-ms="6727" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- test5 -->

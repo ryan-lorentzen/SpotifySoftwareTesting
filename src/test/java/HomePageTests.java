@@ -56,7 +56,7 @@ public class HomePageTests {
         driver.quit();
     }
 
-    // Test 5: Find the login button for visitors.
+    // Test 5: Open the login page from the home page.
     @Test(priority = 5)
     public void test5() throws InterruptedException {
         System.out.println("Test 5");
@@ -64,7 +64,10 @@ public class HomePageTests {
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.cssSelector("[data-testid='login-button']")).isDisplayed());
+        driver.findElement(By.cssSelector("[data-testid='login-button']")).click();
+        Thread.sleep(2000);
+        System.out.println("Login page: " + driver.getCurrentUrl());
+        Assert.assertTrue(driver.getCurrentUrl().contains("accounts.spotify.com"));
         driver.quit();
     }
 }

@@ -4,8 +4,8 @@ An end-to-end testing project for Spotify's public web player using Java, Seleni
 
 ## Test files
 
-- **HomePageTests.java:** Checks the home page title and address, search field, library heading, and login button.
-- **SearchTests.java:** Checks the search page, entering and submitting a search, clearing the search field, and browsing categories.
+- **HomePageTests.java:** Checks the home page title and address, search field, and library heading. It also opens the login page from the home page.
+- **SearchTests.java:** Checks the search page, entering and clearing a search, and browsing categories. One test signs in using the saved profile, searches for a song, and opens its page.
 - **ArtistTests.java:** Checks Taylor Swift's artist page, including her name, monthly listeners, popular songs, and discography.
 - **AlbumTests.java:** Checks the Global Warming album page, including its artist, release year, song count, and track list.
 - **PlaylistTests.java:** Checks the Today’s Top Hits playlist page, its public status, song count, track list, and address.
@@ -32,3 +32,11 @@ The Maven Wrapper downloads **Maven 3.9.9**, and Selenium Manager downloads a co
 ## Run the tests
 
 Open the `SpotifyTesting` folder (the folder containing `pom.xml`) in IntelliJ IDEA as a Maven project and select a JDK. IntelliJ will download the dependencies. To run all 40 tests, open `src/test/java/RunAllTests.java` and click the green Run arrow next to `main`. You can also run individual test classes using their green Run arrows.
+
+## Test Account Login
+email: rplorentzen1638@eagle.fgcu.edu
+password: TestAccountPassword!
+
+To save a signed-in session, open `src/test/java/SignInToSpotify.java` in IntelliJ and click the green Run arrow next to `main`. Sign in and complete any verification in the Chrome window, then click the Run console and press Enter to close Chrome. The session is stored in the `spotify-test-profile` folder, which is excluded from Git.
+
+Search test 3 uses the saved session; the other tests have not been connected yet. If Spotify signs the account out later, run `SignInToSpotify` again. Close the setup Chrome window before running the signed-in test.

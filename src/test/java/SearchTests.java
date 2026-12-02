@@ -1,7 +1,9 @@
+import java.io.File;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -33,18 +35,24 @@ public class SearchTests {
         driver.quit();
     }
 
-    // Test 3: Submit a search and check the address.
+    // Test 3: Search for a song and open it while signed in.
     @Test(priority = 3)
     public void test3() throws InterruptedException {
         System.out.println("Test 3");
-        WebDriver driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        WebDriver driver = new ChromeDriver(options);
         driver.get("https://open.spotify.com/search");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        driver.findElement(By.cssSelector("[data-testid='search-input']")).sendKeys("Taylor Swift", Keys.ENTER);
+        Assert.assertTrue(driver.findElement(By.cssSelector("[data-testid='user-widget-link']")).isDisplayed());
+        driver.findElement(By.cssSelector("[data-testid='search-input']")).sendKeys("Blinding Lights The Weeknd", Keys.ENTER);
+        Thread.sleep(5000);
+        driver.findElement(By.xpath("//a[contains(@href, '/track/') and normalize-space()='Blinding Lights']")).click();
         Thread.sleep(2000);
-        System.out.println("Search address: " + driver.getCurrentUrl());
-        Assert.assertTrue(driver.getCurrentUrl().contains("/search/"));
+        System.out.println("Song page: " + driver.getCurrentUrl());
+        Assert.assertTrue(driver.getCurrentUrl().contains("/track/"));
+        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("The Weeknd"));
         driver.quit();
     }
 
