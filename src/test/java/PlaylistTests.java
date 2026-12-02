@@ -1,4 +1,5 @@
 import java.io.File;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,10 +15,12 @@ public class PlaylistTests {
 
     @BeforeClass
     public void openBrowser() {
+        System.out.println("PlaylistTests");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @AfterClass(alwaysRun = true)
@@ -35,7 +38,9 @@ public class PlaylistTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         System.out.println("Playlist title: " + driver.getTitle());
-        Assert.assertTrue(driver.getTitle().contains("Top Hits"));
+        boolean titleCorrect = driver.getTitle().contains("Top Hits");
+        System.out.println("Title contains Top Hits: " + titleCorrect);
+        Assert.assertTrue(titleCorrect);
     }
 
     // Test 2: Check that the playlist is public.
@@ -45,7 +50,9 @@ public class PlaylistTests {
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("Public Playlist"));
+        boolean publicPlaylist = driver.findElement(By.tagName("body")).getText().contains("Public Playlist");
+        System.out.println("Public Playlist displayed: " + publicPlaylist);
+        Assert.assertTrue(publicPlaylist);
     }
 
     // Test 3: Check the playlist song count.
@@ -55,7 +62,9 @@ public class PlaylistTests {
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("50 songs"));
+        boolean countDisplayed = driver.findElement(By.tagName("body")).getText().contains("50 songs");
+        System.out.println("Playlist shows 50 songs: " + countDisplayed);
+        Assert.assertTrue(countDisplayed);
     }
 
     // Test 4: Check the playlist has a track list.
@@ -65,7 +74,9 @@ public class PlaylistTests {
         driver.get("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("Title"));
+        boolean titleDisplayed = driver.findElement(By.tagName("body")).getText().contains("Title");
+        System.out.println("Track list title displayed: " + titleDisplayed);
+        Assert.assertTrue(titleDisplayed);
     }
 
     // Test 5: Save a playlist and then remove it from the library.
@@ -76,14 +87,17 @@ public class PlaylistTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         String originalState = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-label");
+        System.out.println("Playlist button before: " + originalState);
         driver.findElement(By.cssSelector("[data-testid='add-button']")).click();
         Thread.sleep(2000);
         String changedState = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-label");
-        System.out.println("Playlist button before: " + originalState + ", after: " + changedState);
+        System.out.println("Playlist button after: " + changedState);
         driver.findElement(By.cssSelector("[data-testid='add-button']")).click();
         Thread.sleep(2000);
         String restoredState = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-label");
+        System.out.println("Playlist state changed: " + !changedState.equals(originalState));
         Assert.assertNotEquals(changedState, originalState);
+        System.out.println("Playlist state restored: " + restoredState.equals(originalState));
         Assert.assertEquals(restoredState, originalState);
     }
 }

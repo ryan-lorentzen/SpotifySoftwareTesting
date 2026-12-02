@@ -1,4 +1,5 @@
 import java.io.File;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,10 +15,12 @@ public class NavigationTests {
 
     @BeforeClass
     public void openBrowser() {
+        System.out.println("NavigationTests");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @AfterClass(alwaysRun = true)
@@ -36,7 +39,9 @@ public class NavigationTests {
         Thread.sleep(2000);
         driver.findElement(By.cssSelector("[data-testid='home-button']")).click();
         Thread.sleep(2000);
-        Assert.assertEquals(driver.getCurrentUrl(), "https://open.spotify.com/");
+        String address = driver.getCurrentUrl();
+        System.out.println("Expected home address; actual: " + address);
+        Assert.assertEquals(address, "https://open.spotify.com/");
     }
 
     // Test 2: Open search using the browse button.
@@ -48,7 +53,9 @@ public class NavigationTests {
         Thread.sleep(2000);
         driver.findElement(By.cssSelector("[data-testid='browse-button']")).click();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.getCurrentUrl().contains("/search"));
+        boolean searchOpened = driver.getCurrentUrl().contains("/search");
+        System.out.println("Search page opened: " + searchOpened);
+        Assert.assertTrue(searchOpened);
     }
 
     // Test 3: Open podcast browsing from the library.
@@ -60,7 +67,9 @@ public class NavigationTests {
         Thread.sleep(2000);
         driver.findElement(By.linkText("Browse podcasts")).click();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.getCurrentUrl().contains("/genre/podcasts"));
+        boolean podcastsOpened = driver.getCurrentUrl().contains("/genre/podcasts");
+        System.out.println("Podcast browse page opened: " + podcastsOpened);
+        Assert.assertTrue(podcastsOpened);
     }
 
     // Test 4: Navigate back from search to the home page.
@@ -73,7 +82,9 @@ public class NavigationTests {
         driver.get("https://open.spotify.com/search");
         driver.navigate().back();
         Thread.sleep(2000);
-        Assert.assertEquals(driver.getCurrentUrl(), "https://open.spotify.com/");
+        String address = driver.getCurrentUrl();
+        System.out.println("Expected home address after Back; actual: " + address);
+        Assert.assertEquals(address, "https://open.spotify.com/");
     }
 
     // Test 5: Navigate forward to the search page again.
@@ -87,6 +98,8 @@ public class NavigationTests {
         driver.navigate().back();
         driver.navigate().forward();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.getCurrentUrl().contains("/search"));
+        boolean searchOpened = driver.getCurrentUrl().contains("/search");
+        System.out.println("Search page opened after Forward: " + searchOpened);
+        Assert.assertTrue(searchOpened);
     }
 }

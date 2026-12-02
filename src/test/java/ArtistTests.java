@@ -1,4 +1,5 @@
 import java.io.File;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,17 +15,17 @@ public class ArtistTests {
 
     @BeforeClass
     public void openBrowser() {
+        System.out.println("ArtistTests");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @AfterClass(alwaysRun = true)
     public void closeBrowser() {
-        if (driver != null) {
             driver.quit();
-        }
     }
 
     // Test 1: Check the artist page title.
@@ -35,7 +36,9 @@ public class ArtistTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         System.out.println("Artist title: " + driver.getTitle());
-        Assert.assertTrue(driver.getTitle().contains("Taylor Swift"));
+        boolean titleCorrect = driver.getTitle().contains("Taylor Swift");
+        System.out.println("Title contains Taylor Swift: " + titleCorrect);
+        Assert.assertTrue(titleCorrect);
     }
 
     // Test 2: Check the artist name on the page.
@@ -45,7 +48,9 @@ public class ArtistTests {
         driver.get("https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("Taylor Swift"));
+        boolean artistDisplayed = driver.findElement(By.tagName("body")).getText().contains("Taylor Swift");
+        System.out.println("Taylor Swift displayed: " + artistDisplayed);
+        Assert.assertTrue(artistDisplayed);
     }
 
     // Test 3: Check the monthly listener information.
@@ -55,7 +60,9 @@ public class ArtistTests {
         driver.get("https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("monthly listeners"));
+        boolean listenersDisplayed = driver.findElement(By.tagName("body")).getText().contains("monthly listeners");
+        System.out.println("Monthly listeners displayed: " + listenersDisplayed);
+        Assert.assertTrue(listenersDisplayed);
     }
 
     // Test 4: Expand the artist's popular songs.
@@ -66,10 +73,12 @@ public class ArtistTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         int before = driver.findElements(By.cssSelector("a[href*='/track/']")).size();
+        System.out.println("Songs before: " + before);
         driver.findElement(By.xpath("//button[normalize-space()='See more']")).click();
         Thread.sleep(2000);
         int after = driver.findElements(By.cssSelector("a[href*='/track/']")).size();
-        System.out.println("Songs before: " + before + ", after: " + after);
+        System.out.println("Songs after: " + after);
+        System.out.println("More songs displayed: " + (after > before));
         Assert.assertTrue(after > before);
     }
 
@@ -82,6 +91,8 @@ public class ArtistTests {
         Thread.sleep(2000);
         driver.findElement(By.linkText("Discography")).click();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.getCurrentUrl().contains("/discography"));
+        boolean discographyOpened = driver.getCurrentUrl().contains("/discography");
+        System.out.println("Discography opened: " + discographyOpened);
+        Assert.assertTrue(discographyOpened);
     }
 }

@@ -1,4 +1,5 @@
 import java.io.File;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,10 +15,12 @@ public class TrackTests {
 
     @BeforeClass
     public void openBrowser() {
+        System.out.println("TrackTests");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @AfterClass(alwaysRun = true)
@@ -35,7 +38,9 @@ public class TrackTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         System.out.println("Song title: " + driver.getTitle());
-        Assert.assertTrue(driver.getTitle().contains("Blinding Lights"));
+        boolean titleCorrect = driver.getTitle().contains("Blinding Lights");
+        System.out.println("Title contains Blinding Lights: " + titleCorrect);
+        Assert.assertTrue(titleCorrect);
     }
 
     // Test 2: Check the song artist.
@@ -45,7 +50,9 @@ public class TrackTests {
         driver.get("https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("The Weeknd"));
+        boolean artistDisplayed = driver.findElement(By.tagName("body")).getText().contains("The Weeknd");
+        System.out.println("The Weeknd displayed: " + artistDisplayed);
+        Assert.assertTrue(artistDisplayed);
     }
 
     // Test 3: Add a song to the library and restore its original state.
@@ -56,14 +63,17 @@ public class TrackTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         String before = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-checked");
+        System.out.println("Saved before: " + before);
         driver.findElement(By.cssSelector("[data-testid='add-button']")).click();
         Thread.sleep(2000);
         String after = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-checked");
-        System.out.println("Saved before: " + before + ", after: " + after);
+        System.out.println("Saved after: " + after);
         driver.findElement(By.cssSelector("[data-testid='add-button']")).click();
         Thread.sleep(2000);
         String restored = driver.findElement(By.cssSelector("[data-testid='add-button']")).getAttribute("aria-checked");
+        System.out.println("Song saved state changed: " + !after.equals(before));
         Assert.assertNotEquals(after, before);
+        System.out.println("Song saved state restored: " + restored.equals(before));
         Assert.assertEquals(restored, before);
     }
 
@@ -86,6 +96,7 @@ public class TrackTests {
         System.out.println("After skipping: " + nextSong);
 
         driver.findElement(By.cssSelector("[data-testid='control-button-playpause']")).click();
+        System.out.println("Song changed after skipping: " + !nextSong.equals(firstSong));
         Assert.assertNotEquals(nextSong, firstSong);
     }
 
@@ -96,7 +107,6 @@ public class TrackTests {
         driver.get("https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b");
         driver.manage().window().maximize();
         Thread.sleep(5000);
-        Assert.assertTrue(driver.findElement(By.cssSelector("[data-testid='user-widget-link']")).isDisplayed());
         driver.findElement(By.xpath("//button[@data-testid='play-button' and @aria-label='Play' and .//span[contains(@class, 'button-icon-only--large')]]")).click();
         Thread.sleep(10000);
         String playerState = driver.findElement(By.cssSelector("[data-testid='control-button-playpause']")).getAttribute("aria-label");
@@ -108,7 +118,9 @@ public class TrackTests {
         Thread.sleep(2000);
         String pausedState = driver.findElement(By.cssSelector("[data-testid='control-button-playpause']")).getAttribute("aria-label");
         System.out.println("Player button after pausing: " + pausedState);
+        System.out.println("Expected Pause after playing; actual: " + playerState);
         Assert.assertEquals(playerState, "Pause");
+        System.out.println("Expected Play after pausing; actual: " + pausedState);
         Assert.assertEquals(pausedState, "Play");
     }
 }

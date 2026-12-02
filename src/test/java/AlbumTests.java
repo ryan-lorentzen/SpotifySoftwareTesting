@@ -1,4 +1,5 @@
 import java.io.File;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,10 +15,12 @@ public class AlbumTests {
 
     @BeforeClass
     public void openBrowser() {
+        System.out.println("AlbumTests");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @AfterClass(alwaysRun = true)
@@ -35,7 +38,9 @@ public class AlbumTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         System.out.println("Album title: " + driver.getTitle());
-        Assert.assertTrue(driver.getTitle().contains("Global Warming"));
+        boolean titleCorrect = driver.getTitle().contains("Global Warming");
+        System.out.println("Title contains Global Warming: " + titleCorrect);
+        Assert.assertTrue(titleCorrect);
     }
 
     // Test 2: Open the artist from the album page.
@@ -47,7 +52,9 @@ public class AlbumTests {
         Thread.sleep(2000);
         driver.findElement(By.linkText("Pitbull")).click();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.getCurrentUrl().contains("/artist/0TnOYISbd1XYRBk9myaseg"));
+        boolean artistPage = driver.getCurrentUrl().contains("/artist/0TnOYISbd1XYRBk9myaseg");
+        System.out.println("Pitbull artist page opened: " + artistPage);
+        Assert.assertTrue(artistPage);
     }
 
     // Test 3: Check the album release year.
@@ -57,7 +64,9 @@ public class AlbumTests {
         driver.get("https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("2012"));
+        boolean yearDisplayed = driver.findElement(By.tagName("body")).getText().contains("2012");
+        System.out.println("Release year 2012 displayed: " + yearDisplayed);
+        Assert.assertTrue(yearDisplayed);
     }
 
     // Test 4: Check the album song count.
@@ -67,7 +76,9 @@ public class AlbumTests {
         driver.get("https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.tagName("body")).getText().contains("18 songs"));
+        boolean countDisplayed = driver.findElement(By.tagName("body")).getText().contains("18 songs");
+        System.out.println("Album shows 18 songs: " + countDisplayed);
+        Assert.assertTrue(countDisplayed);
     }
 
     // Test 5: Open a song from the album track list.
@@ -82,7 +93,10 @@ public class AlbumTests {
         String songPage = driver.getCurrentUrl();
         String pageText = driver.findElement(By.tagName("body")).getText();
         System.out.println("Song page: " + songPage);
+        System.out.println("Address changed from the album: " + !songPage.equals("https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy"));
         Assert.assertNotEquals(songPage, "https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy");
-        Assert.assertTrue(pageText.contains("Feel This Moment"));
+        boolean songDisplayed = pageText.contains("Feel This Moment");
+        System.out.println("Feel This Moment displayed: " + songDisplayed);
+        Assert.assertTrue(songDisplayed);
     }
 }

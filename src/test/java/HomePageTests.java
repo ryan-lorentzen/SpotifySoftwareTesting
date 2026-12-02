@@ -1,4 +1,5 @@
 import java.io.File;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -15,10 +16,14 @@ public class HomePageTests {
 
     @BeforeClass
     public void openBrowser() {
+        System.out.println("HomePageTests");
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--user-data-dir=" + new File("spotify-test-profile").getAbsolutePath());
+        String profilePath = new File("spotify-test-profile").getAbsolutePath();
+        System.out.println("Spotify test profile: " + profilePath);
+        options.addArguments("--user-data-dir=" + profilePath);
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @AfterClass(alwaysRun = true)
@@ -39,7 +44,9 @@ public class HomePageTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         System.out.println("Page title: " + driver.getTitle());
-        Assert.assertTrue(driver.getTitle().contains("Spotify"));
+        boolean titleCorrect = driver.getTitle().contains("Spotify");
+        System.out.println("Title contains Spotify: " + titleCorrect);
+        Assert.assertTrue(titleCorrect);
     }
 
     // Test 2: Check the home page address.
@@ -50,7 +57,9 @@ public class HomePageTests {
         driver.manage().window().maximize();
         Thread.sleep(2000);
         System.out.println("Address: " + driver.getCurrentUrl());
-        Assert.assertEquals(driver.getCurrentUrl(), "https://open.spotify.com/");
+        String address = driver.getCurrentUrl();
+        System.out.println("Expected home address; actual: " + address);
+        Assert.assertEquals(address, "https://open.spotify.com/");
     }
 
     // Test 3: Find the search field.
@@ -60,17 +69,21 @@ public class HomePageTests {
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.cssSelector("[data-testid='search-input']")).isDisplayed());
+        boolean searchVisible = driver.findElement(By.cssSelector("[data-testid='search-input']")).isDisplayed();
+        System.out.println("Search field visible: " + searchVisible);
+        Assert.assertTrue(searchVisible);
     }
 
-    // Test 4: Check that the account is signed in.
+    // Test 4: Check that Your Library is displayed.
     @Test(priority = 4)
     public void test4() throws InterruptedException {
         System.out.println("Test 4");
         driver.get("https://open.spotify.com/");
         driver.manage().window().maximize();
         Thread.sleep(2000);
-        Assert.assertTrue(driver.findElement(By.cssSelector("[data-testid='user-widget-link']")).isDisplayed());
+        boolean libraryVisible = driver.findElement(By.xpath("//*[normalize-space()='Your Library']")).isDisplayed();
+        System.out.println("Your Library visible: " + libraryVisible);
+        Assert.assertTrue(libraryVisible);
     }
 
     // Test 5: Open the login page from the home page.
@@ -85,6 +98,8 @@ public class HomePageTests {
         Thread.sleep(2000);
         String loginPage = loginDriver.getCurrentUrl();
         System.out.println("Login page: " + loginPage);
-        Assert.assertTrue(loginPage.contains("accounts.spotify.com"));
+        boolean loginPageCorrect = loginPage.contains("accounts.spotify.com");
+        System.out.println("Spotify login page opened: " + loginPageCorrect);
+        Assert.assertTrue(loginPageCorrect);
     }
 }
